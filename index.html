@@ -97,6 +97,15 @@
         <div class="notice"><span>✧</span><p><strong>Prototype notice</strong> — Image upload and preview work locally. Live internet-wide visual search requires a connected backend and a permitted search provider.</p></div>
       </section>
 
+      <section class="view" id="view-results">
+        <div class="page-heading"><div class="eyebrow">VISUAL SEARCH WORKSPACE</div><h1>Search <span>prepared.</span></h1><p>Your image is ready. Live visual matching will appear here after a backend provider is connected.</p></div>
+        <div class="results-layout">
+          <div class="panel result-image-panel"><div class="panel-heading"><div><span class="step">IMAGE</span><h2>Selected image</h2></div><span class="tag green-tag">LOCAL PREVIEW</span></div><img id="resultImage" alt="Image selected for visual search"><div class="file-meta"><strong id="resultFileName">image.jpg</strong><span id="resultFileSize">—</span></div></div>
+          <div class="panel result-status-panel"><div class="result-orb">✦</div><div class="eyebrow">SEARCH STATUS</div><h2>Ready for provider connection</h2><p>The frontend has prepared your image and search context. No external request has been made and no matches have been invented.</p><div class="result-detail"><span>Category</span><strong id="resultCategory">Objects & products</strong></div><div class="result-detail"><span>Context</span><strong id="resultContext">No extra context</strong></div><div class="result-detail"><span>Search engine</span><strong>Not connected</strong></div><button class="primary-button" id="newSearch">← Prepare another search</button></div>
+        </div>
+        <div class="notice results-notice"><span>ⓘ</span><p><strong>Next step:</strong> connect a backend and a permitted visual-search API to retrieve real visual matches. This page is a working frontend state, not a live search result.</p></div>
+      </section>
+
       <section class="view" id="view-history"><div class="page-heading"><div class="eyebrow">YOUR ACTIVITY</div><h1>Search <span>history.</span></h1><p>Recent image searches saved in this browser session.</p></div><div class="panel empty-state" id="historyList"><div class="empty-icon">◷</div><h2>No searches yet</h2><p>Your recent searches will appear here after you start exploring.</p><button class="secondary-button" data-goto="search">Start a visual search</button></div></section>
 
       <section class="view" id="view-collections"><div class="page-heading"><div class="eyebrow">YOUR LIBRARY</div><h1>Saved <span>collections.</span></h1><p>Organize useful visual discoveries in one place.</p></div><div class="panel empty-state"><div class="empty-icon">▧</div><h2>Your library is waiting</h2><p>Collection saving will be available when persistent storage is connected.</p></div></section>
