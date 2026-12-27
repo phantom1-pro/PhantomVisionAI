@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="Phantom Vision AI — intelligent visual discovery workspace.">
+  <title>Phantom Vision AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Phantom Vision home">
+        <span class="brand-mark">P<span>V</span></span>
+        <span class="brand-copy"><strong>PHANTOM</strong><small>VISION AI</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="search"><span class="nav-icon">⌕</span> Visual Search</button>
+        <button class="nav-item" data-view="history"><span class="nav-icon">◷</span> Search History</button>
+        <button class="nav-item" data-view="collections"><span class="nav-icon">▧</span> Collections</button>
+      </nav>
+      <div class="side-label tools-label">DISCOVER</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-view="how"><span class="nav-icon">✧</span> How it works</button>
+        <button class="nav-item" data-view="privacy"><span class="nav-icon">⬡</span> Privacy center</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-card"><span class="status-dot"></span><div><strong>Workspace ready</strong><small>Frontend prototype</small></div></div>
+        <div class="profile"><div class="avatar">P</div><div><strong>Phantom User</strong><small>Local workspace</small></div><span class="more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Visual Search</strong></div>
+        <div class="top-actions"><span class="prototype-pill"><i></i> PROTOTYPE</span><button class="icon-button" id="themeToggle" title="Toggle theme">◐</button></div>
+      </header>
+
+      <section class="view active" id="view-search">
+        <div class="hero">
+          <div class="eyebrow"><span class="spark">✦</span> INTELLIGENT VISUAL DISCOVERY</div>
+          <h1>See beyond the <span>image.</span></h1>
+          <p class="hero-sub">Discover visual context, explore similar things, and turn an image into a starting point for research.</p>
+        </div>
+
+        <div class="search-layout">
+          <section class="panel upload-panel">
+            <div class="panel-heading"><div><span class="step">01</span><h2>Upload an image</h2></div><span class="optional">JPG · PNG · WEBP</span></div>
+            <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden>
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose an image to upload">
+              <div class="upload-symbol"><span>↑</span></div>
+              <h3>Drop your image here</h3>
+              <p>or <button class="text-button" id="browseBtn">browse files</button> from your device</p>
+              <small>Maximum file size: 10 MB</small>
+            </div>
+            <div class="preview-wrap hidden" id="previewWrap">
+              <div class="preview-top"><span class="file-ready"><i></i> IMAGE READY</span><button class="remove-button" id="removeImage">Remove image ×</button></div>
+              <img id="imagePreview" alt="Selected image preview">
+              <div class="file-meta"><strong id="fileName">image.jpg</strong><span id="fileSize">0 KB</span></div>
+            </div>
+            <div class="upload-foot"><span class="lock">⌑</span> Your image stays in this browser in this prototype.</div>
+          </section>
+
+          <section class="panel options-panel">
+            <div class="panel-heading"><div><span class="step">02</span><h2>Configure search</h2></div></div>
+            <label class="field-label" for="searchType">WHAT ARE YOU EXPLORING?</label>
+            <select id="searchType" class="select-field">
+              <option value="objects">Objects & products</option>
+              <option value="places">Places & landmarks</option>
+              <option value="art">Artwork & design</option>
+              <option value="nature">Plants & animals</option>
+              <option value="documents">Documents & visual text</option>
+              <option value="other">Other non-person images</option>
+            </select>
+            <label class="field-label query-label" for="extraQuery">ADD CONTEXT <span>(OPTIONAL)</span></label>
+            <textarea id="extraQuery" rows="3" placeholder="Describe what you want to learn about this image..."></textarea>
+            <div class="search-info"><span class="info-icon">i</span><p>Search is designed for non-person subjects. It does not identify people or track individuals across social platforms.</p></div>
+            <button class="primary-button" id="searchBtn" disabled><span>✦</span> Start visual search <b>→</b></button>
+            <p class="button-note" id="buttonNote">Upload an image to continue</p>
+          </section>
+        </div>
+
+        <section class="below-grid">
+          <div class="section-title"><div><span class="step">03</span><h2>Explore the workspace</h2></div><span class="muted">YOUR VISUAL RESEARCH TOOLS</span></div>
+          <div class="feature-grid">
+            <article class="feature-card"><div class="feature-icon purple">⌕</div><h3>Visual discovery</h3><p>Prepare an image for similarity search and visual exploration.</p><span>IMAGE SEARCH</span></article>
+            <article class="feature-card"><div class="feature-icon blue">⌗</div><h3>Context analysis</h3><p>Add a question or description to guide a future analysis service.</p><span>IMAGE CONTEXT</span></article>
+            <article class="feature-card"><div class="feature-icon green">◷</div><h3>Research history</h3><p>Keep track of searches made in this browser session.</p><span>LOCAL HISTORY</span></article>
+          </div>
+        </section>
+        <div class="notice"><span>✧</span><p><strong>Prototype notice</strong> — Image upload and preview work locally. Live internet-wide visual search requires a connected backend and a permitted search provider.</p></div>
+      </section>
+
+      <section class="view" id="view-history"><div class="page-heading"><div class="eyebrow">YOUR ACTIVITY</div><h1>Search <span>history.</span></h1><p>Recent image searches saved in this browser session.</p></div><div class="panel empty-state" id="historyList"><div class="empty-icon">◷</div><h2>No searches yet</h2><p>Your recent searches will appear here after you start exploring.</p><button class="secondary-button" data-goto="search">Start a visual search</button></div></section>
+
+      <section class="view" id="view-collections"><div class="page-heading"><div class="eyebrow">YOUR LIBRARY</div><h1>Saved <span>collections.</span></h1><p>Organize useful visual discoveries in one place.</p></div><div class="panel empty-state"><div class="empty-icon">▧</div><h2>Your library is waiting</h2><p>Collection saving will be available when persistent storage is connected.</p></div></section>
+
+      <section class="view" id="view-how"><div class="page-heading"><div class="eyebrow">GETTING STARTED</div><h1>How it <span>works.</span></h1><p>A simple workflow for visual research.</p></div><div class="steps-grid"><article class="panel step-card"><span class="step">01</span><h2>Choose an image</h2><p>Upload a JPG, PNG or WEBP image from your device. The preview is processed locally by this frontend.</p></article><article class="panel step-card"><span class="step">02</span><h2>Add context</h2><p>Select a visual category and add a question to explain what you want to discover.</p></article><article class="panel step-card"><span class="step">03</span><h2>Connect a search engine</h2><p>A backend integration will securely send permitted requests to a visual search provider and return grounded results.</p></article></div></section>
+
+      <section class="view" id="view-privacy"><div class="page-heading"><div class="eyebrow">YOUR CONTROL</div><h1>Privacy <span>center.</span></h1><p>Understand what this prototype does with your image.</p></div><div class="panel privacy-panel"><div class="privacy-row"><span class="privacy-icon">⌑</span><div><h3>Local image preview</h3><p>The selected image is displayed in your browser using a temporary local preview. This frontend does not upload it to a server.</p></div><span class="tag green-tag">LOCAL</span></div><div class="privacy-row"><span class="privacy-icon">◈</span><div><h3>No identity recognition</h3><p>This product is intended for non-person visual discovery, not identifying or tracking people.</p></div><span class="tag">BY DESIGN</span></div><div class="privacy-row"><span class="privacy-icon">⌁</span><div><h3>No live search connected</h3><p>Search provider and backend integration have not yet been configured. No search request is sent.</p></div><span class="tag">OFFLINE</span></div><button class="secondary-button" id="clearData">Clear local session data</button></div></section>
+
+      <footer class="footer"><span>© 2026 PHANTOM VISION AI</span><span>BUILT FOR RESPONSIBLE VISUAL DISCOVERY <b>✦</b></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
