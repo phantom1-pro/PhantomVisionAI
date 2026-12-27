@@ -81,10 +81,16 @@
     const category = $('searchType').selectedOptions[0].textContent;
     history.unshift({name:currentFile.name, category, time:new Date().toLocaleString()});
     renderHistory();
-    notify('Search prepared. Connect a backend to retrieve live matches.');
+    $('resultImage').src = previewUrl;
+    $('resultFileName').textContent = currentFile.name;
+    $('resultFileSize').textContent = formatSize(currentFile.size);
+    $('resultCategory').textContent = category;
+    $('resultContext').textContent = $('extraQuery').value.trim() || 'No extra context';
+    notify('Search prepared. No external request was sent.');
     buttonNote.textContent = 'Prepared locally — no external search was sent';
-    showView('history');
+    showView('results');
   });
+  $('newSearch').addEventListener('click', () => showView('search'));
   $('clearData').addEventListener('click', () => {
     clearFile(); history.length = 0; renderHistory();
     $('extraQuery').value = '';
